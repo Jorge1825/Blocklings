@@ -14,14 +14,14 @@ import com.willr27.blocklings.entity.blockling.goal.config.patrol.OrderedPatrolP
 import com.willr27.blocklings.entity.blockling.goal.goals.container.BlocklingContainerGoal;
 import com.willr27.blocklings.entity.blockling.task.config.Property;
 import com.willr27.blocklings.network.messages.*;
-import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.entity.player.ServerPlayerEntity;
-import net.minecraft.network.PacketBuffer;
-import net.minecraft.util.ResourceLocation;
-import net.minecraft.world.World;
-import net.minecraftforge.fml.network.NetworkDirection;
-import net.minecraftforge.fml.network.NetworkRegistry;
-import net.minecraftforge.fml.network.simple.SimpleChannel;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.Level;
+import net.minecraftforge.network.ChannelBuilder;
+import net.minecraftforge.network.NetworkDirection;
+import net.minecraftforge.network.NetworkRegistry;
+import net.minecraftforge.network.SimpleChannel;
 
 import javax.annotation.Nonnull;
 import java.util.ArrayList;
@@ -32,18 +32,11 @@ import java.util.function.Function;
 public class NetworkHandler
 {
     /**
-     * The protocol version.
-     */
-    private static final String PROTOCOL_VERSION = Integer.toString(1);
-
-    /**
      * The simple channel handler.
      */
-    private static final SimpleChannel HANDLER = NetworkRegistry.ChannelBuilder
+    private static final SimpleChannel INSTANCE = ChannelBuilder
             .named(new ResourceLocation(Blocklings.MODID, "channel"))
-            .clientAcceptedVersions(PROTOCOL_VERSION::equals)
-            .serverAcceptedVersions(PROTOCOL_VERSION::equals)
-            .networkProtocolVersion(() -> PROTOCOL_VERSION)
+            .networkProtocolVersion(1)
             .simpleChannel();
 
     /**
@@ -56,9 +49,23 @@ public class NetworkHandler
      */
     public static void init()
     {
-        HANDLER.registerMessage(id++, SetLevelCommandMessage.class, SetLevelCommandMessage::encode, SetLevelCommandMessage::decode, SetLevelCommandMessage::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
-        HANDLER.registerMessage(id++, SetTypeCommandMessage.class, SetTypeCommandMessage::encode, SetTypeCommandMessage::decode, SetTypeCommandMessage::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
-        HANDLER.registerMessage(id++, SetXpCommandMessage.class, SetXpCommandMessage::encode, SetXpCommandMessage::decode, SetXpCommandMessage::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        INSTANCE.messageBuilder(SetLevelCommandMessage.class, id++)
+                .encoder(SetLevelCommandMessage::encode)
+                .decoder(SetLevelCommandMessage::decode)
+                .consumerNetworkThread(SetLevelCommandMessage::handle)
+                .add();
+
+        INSTANCE.messageBuilder(SetTypeCommandMessage.class, id++)
+                .encoder(SetTypeCommandMessage::encode)
+                .decoder(SetTypeCommandMessage::decode)
+                .consumerNetworkThread(SetTypeCommandMessage::handle)
+                .add();
+
+        INSTANCE.messageBuilder(SetXpCommandMessage.class, id++)
+                .encoder(SetXpCommandMessage::encode)
+                .decoder(SetXpCommandMessage::decode)
+                .consumerNetworkThread(SetXpCommandMessage::handle)
+                .add();
 
         registerMessage(Attribute.IsEnabledMessage.class);
         registerMessage(EnumAttribute.Message.class);
@@ -110,7 +117,7 @@ public class NetworkHandler
      */
     public static <T extends BlocklingMessage<T>> void registerMessage(@Nonnull Class<T> messageType)
     {
-        Function<PacketBuffer, T> decoder = (buf) ->
+        Function<FriendlyByteBuf, T> decoder = (buf) ->
         {
             try
             {
@@ -127,7 +134,11 @@ public class NetworkHandler
             }
         };
 
-        HANDLER.registerMessage(id++, messageType, BlocklingMessage::encode, decoder, BlocklingMessage::handle);
+        INSTANCE.messageBuilder(messageType, id++)
+                .encoder(BlocklingMessage::encode)
+                .decoder(decoder)
+                .consumerNetworkThread(BlocklingMessage::handle)
+                .add();
     }
 
     /**
@@ -139,7 +150,7 @@ public class NetworkHandler
     {
 //        Log.info("Sending to server: " + message.getClass());
 
-        HANDLER.sendToServer(message);
+        INSTANCE.sendToServer(message);
     }
 
     /**
@@ -148,23 +159,23 @@ public class NetworkHandler
      * @param player the player to send the message to.
      * @param message the message to send.
      */
-    public static void sendToClient(PlayerEntity player, Message message)
+    public static void sendToClient(net.minecraft.world.entity.player.Player player, Message message)
     {
 //        Log.info("Sending to client: " + message.getClass());
 
-        HANDLER.sendTo(message, ((ServerPlayerEntity) player).connection.connection, NetworkDirection.PLAY_TO_CLIENT);
+        INSTANCE.send(message, ((ServerPlayer) player).connection.connection, NetworkDirection.PLAY_TO_CLIENT);
     }
 
     /**
      * Sends the given message to every player's client except the given players.
      *
-     * @param world the world the players are in.
+     * @param level the level the players are in.
      * @param message the message to send.
      * @param playersToIgnore the players to not send the message to.
      */
-    public static void sendToAllClients(World world, Message message, List<PlayerEntity> playersToIgnore)
+    public static void sendToAllClients(Level level, Message message, List<net.minecraft.world.entity.player.Player> playersToIgnore)
     {
-        for (PlayerEntity player : world.players())
+        for (net.minecraft.world.entity.player.Player player : level.players())
         {
             if (!playersToIgnore.contains(player))
             {
@@ -176,18 +187,18 @@ public class NetworkHandler
     /**
      * Sends the message either to the server or all player's clients.
      *
-     * @param world the world.
+     * @param level the level.
      * @param message the message to send.
      */
-    public static void sync(World world, Message message)
+    public static void sync(Level level, Message message)
     {
-        if (world.isClientSide)
+        if (level.isClientSide)
         {
             sendToServer(message);
         }
         else
         {
-            sendToAllClients(world, message, new ArrayList<>());
+            sendToAllClients(level, message, new ArrayList<>());
         }
     }
 }

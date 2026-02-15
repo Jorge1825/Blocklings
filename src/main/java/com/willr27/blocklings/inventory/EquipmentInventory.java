@@ -9,7 +9,7 @@ import com.willr27.blocklings.util.ToolType;
 import com.willr27.blocklings.util.ToolUtil;
 import net.minecraft.block.BlockState;
 import net.minecraft.item.ItemStack;
-import net.minecraft.util.Hand;
+import net.minecraft.world.InteractionHand;
 import org.apache.commons.lang3.tuple.MutablePair;
 import org.apache.commons.lang3.tuple.Pair;
 import org.jline.utils.Log;

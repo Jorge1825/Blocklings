@@ -5,9 +5,9 @@ import com.willr27.blocklings.client.renderer.entity.layer.BlocklingHeldItemLaye
 import com.willr27.blocklings.client.renderer.entity.model.BlocklingModel;
 import com.willr27.blocklings.entity.blockling.BlocklingEntity;
 import net.minecraft.client.renderer.IRenderTypeBuffer;
-import net.minecraft.client.renderer.entity.EntityRendererManager;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
-import net.minecraft.util.ResourceLocation;
+import net.minecraft.resources.ResourceLocation;
 
 import javax.annotation.Nonnull;
 
@@ -17,11 +17,11 @@ import javax.annotation.Nonnull;
 public class BlocklingRenderer extends MobRenderer<BlocklingEntity, BlocklingModel>
 {
     /**
-     * @param rendererManager the entity render manager.
+     * @param context the renderer context.
      */
-    public BlocklingRenderer(@Nonnull EntityRendererManager rendererManager)
+    public BlocklingRenderer(@Nonnull EntityRendererProvider.Context context)
     {
-        super(rendererManager, new BlocklingModel(), 1.0f);
+        super(context, new BlocklingModel(), 1.0f);
 
         addLayer(new BlocklingHeldItemLayer(this));
     }

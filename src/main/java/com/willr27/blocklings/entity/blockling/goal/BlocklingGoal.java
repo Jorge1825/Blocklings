@@ -11,11 +11,11 @@ import com.willr27.blocklings.entity.blockling.goal.config.whitelist.GoalWhiteli
 import com.willr27.blocklings.network.messages.GoalStateMessage;
 import com.willr27.blocklings.util.BlockUtil;
 import com.willr27.blocklings.util.Version;
-import net.minecraft.entity.ai.goal.Goal;
-import net.minecraft.nbt.CompoundNBT;
-import net.minecraft.network.PacketBuffer;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
+import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.Level;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 

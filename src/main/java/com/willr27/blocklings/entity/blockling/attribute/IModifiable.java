@@ -1,6 +1,6 @@
 package com.willr27.blocklings.entity.blockling.attribute;
 
-import net.minecraft.util.text.TranslationTextComponent;
+import net.minecraft.network.chat.Component;
 
 import javax.annotation.Nonnull;
 import java.util.List;

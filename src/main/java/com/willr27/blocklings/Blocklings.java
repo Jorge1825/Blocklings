@@ -16,7 +16,7 @@ import com.willr27.blocklings.util.ObjectUtil;
 import com.willr27.blocklings.util.Version;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.fml.client.registry.RenderingRegistry;
+import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
@@ -61,6 +61,7 @@ public class Blocklings
 
         modEventBus.addListener(this::setupCommon);
         modEventBus.addListener(this::setupClient);
+        modEventBus.addListener(this::registerRenderers);
 
         MinecraftForge.EVENT_BUS.register(this);
 
@@ -85,8 +86,14 @@ public class Blocklings
      */
     private void setupClient(final FMLClientSetupEvent event)
     {
-        RenderingRegistry.registerEntityRenderingHandler(BlocklingsEntityTypes.BLOCKLING.get(), BlocklingRenderer::new);
-
         BlocklingItem.registerItemModelsProperties();
+    }
+
+    /**
+     * Register entity renderers on the client.
+     */
+    private void registerRenderers(final EntityRenderersEvent.RegisterRenderers event)
+    {
+        event.registerEntityRenderer(BlocklingsEntityTypes.BLOCKLING.get(), BlocklingRenderer::new);
     }
 }

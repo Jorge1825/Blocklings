@@ -7,9 +7,9 @@ import com.willr27.blocklings.network.BlocklingMessage;
 import com.willr27.blocklings.network.messages.GoalMessage;
 import com.willr27.blocklings.util.Version;
 import com.willr27.blocklings.util.event.EventBus;
-import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.nbt.CompoundNBT;
-import net.minecraft.network.PacketBuffer;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.FriendlyByteBuf;
 
 import javax.annotation.Nonnull;
 import java.util.ArrayList;

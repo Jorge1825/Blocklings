@@ -8,7 +8,7 @@ import com.willr27.blocklings.client.gui.containers.EquipmentContainer;
 import com.willr27.blocklings.client.gui.control.controls.panels.CanvasPanel;
 import com.willr27.blocklings.client.gui.util.ScissorStack;
 import com.willr27.blocklings.entity.blockling.BlocklingEntity;
-import net.minecraft.util.Hand;
+import net.minecraft.world.InteractionHand;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 

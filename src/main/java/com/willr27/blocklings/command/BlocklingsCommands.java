@@ -18,11 +18,11 @@ import com.willr27.blocklings.network.messages.SetLevelCommandMessage;
 import com.willr27.blocklings.network.messages.SetTypeCommandMessage;
 import com.willr27.blocklings.network.messages.SetXpCommandMessage;
 import com.willr27.blocklings.util.BlocklingsTranslationTextComponent;
-import net.minecraft.command.CommandSource;
-import net.minecraft.command.ISuggestionProvider;
-import net.minecraft.command.arguments.ArgumentSerializer;
-import net.minecraft.command.arguments.ArgumentTypes;
-import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.commands.CommandSource;
+import net.minecraft.commands.suggestions.ISuggestionProvider;
+import net.minecraft.commands.arguments.ArgumentSerializer;
+import net.minecraft.commands.arguments.ArgumentTypes;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.util.Util;
 import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -33,8 +33,8 @@ import java.util.*;
 import java.util.concurrent.CompletableFuture;
 import java.util.stream.Collectors;
 
-import static net.minecraft.command.Commands.argument;
-import static net.minecraft.command.Commands.literal;
+import static net.minecraft.commands.Commands.argument;
+import static net.minecraft.commands.Commands.literal;
 
 /**
  * Handles the setup of blocklings commands.

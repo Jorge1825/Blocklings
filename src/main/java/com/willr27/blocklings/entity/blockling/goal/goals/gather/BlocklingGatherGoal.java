@@ -10,9 +10,9 @@ import com.willr27.blocklings.util.ToolType;
 import com.willr27.blocklings.util.ToolUtil;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
-import net.minecraft.command.arguments.EntityAnchorArgument;
+import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.item.ItemStack;
-import net.minecraft.util.math.BlockPos;
+import net.minecraft.core.BlockPos;
 import net.minecraft.util.math.vector.Vector3d;
 import org.apache.commons.lang3.tuple.Pair;
 

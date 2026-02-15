@@ -1,6 +1,6 @@
 package com.willr27.blocklings.util;
 
-import net.minecraft.util.text.TranslationTextComponent;
+import net.minecraft.network.chat.Component;
 
 public class BlocklingsTranslationTextComponent extends TranslationTextComponent
 {

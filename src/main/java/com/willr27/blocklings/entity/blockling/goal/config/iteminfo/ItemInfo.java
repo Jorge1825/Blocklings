@@ -3,9 +3,9 @@ package com.willr27.blocklings.entity.blockling.goal.config.iteminfo;
 import com.willr27.blocklings.util.Version;
 import net.minecraft.item.Item;
 import net.minecraft.item.Items;
-import net.minecraft.nbt.CompoundNBT;
-import net.minecraft.network.PacketBuffer;
-import net.minecraft.util.ResourceLocation;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.registry.Registry;
 
 import javax.annotation.Nonnull;

@@ -1,6 +1,6 @@
 package com.willr27.blocklings.util;
 
-import net.minecraft.network.PacketBuffer;
+import net.minecraft.network.FriendlyByteBuf;
 
 import javax.annotation.Nonnull;
 

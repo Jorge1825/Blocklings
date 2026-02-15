@@ -3,9 +3,9 @@ package com.willr27.blocklings.entity.blockling.goal.config.patrol;
 import com.willr27.blocklings.util.IReadWriteNBT;
 import com.willr27.blocklings.util.ISyncable;
 import com.willr27.blocklings.util.Version;
-import net.minecraft.nbt.CompoundNBT;
-import net.minecraft.network.PacketBuffer;
-import net.minecraft.util.math.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.core.BlockPos;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
